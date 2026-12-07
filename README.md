@@ -17,7 +17,7 @@ Two validation systems were used:
 
 Validation was done using [CH.airebo-m.txt](CH.airebo-m.txt) instead of CH.airebo-m to make sure the local file was chosen.
 
-Results of the validation are in [examples](examples). Some things have been removed from the log for privacy/security reasons.
+Results of the validation are in [examples](examples). Some things have been removed from the log and submit script for privacy/security reasons.
 
 ## References
 1. [Original AIREBO paper](https://www.doi.org/10.1063/1.481208)
