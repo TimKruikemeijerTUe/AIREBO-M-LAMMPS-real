@@ -1,0 +1,47 @@
+units metal
+atom_style full
+
+special_bonds lj/coul 1.0 1.0 1.0 # To prevent errors with bonds reading
+
+read_data hexane.data
+
+pair_style airebo/morse 3.0
+pair_coeff * * ../../CH.airebo-m.txt C H
+
+
+timestep 0.001    # 1 fs
+
+replicate 3 3 3
+
+run 0
+
+dump d all atom 100 ${jobid}_dump.lammpstrj
+
+variable E equal pe
+print "PE = ${E} eV"
+
+velocity all create 700.0 1984
+
+thermo 1000
+thermo_style custom step temp press density pe etotal vol
+
+fix decorr all nvt temp 700.0 700.0 $(100.0*dt)
+run 10000
+
+unfix decorr
+fix compr all npt temp 700.0 700.0 $(100.0*dt) iso 1000.0 100.0 $(1000.0*dt)
+run 50000
+
+unfix compr
+fix 1 all npt temp 700.0 300.0 $(100.0*dt) iso 100.0 100.0 $(1000.0*dt)
+run 100000
+
+unfix 1
+fix eq all npt temp 300.0 300.0 $(100.0*dt) iso 100.0 1.0 $(1000.0*dt)
+run 100000
+
+fix eq all npt temp 300.0 300.0 $(100.0*dt) iso 1.0 1.0 $(1000.0*dt)
+run 100000
+
+
+write_data hexane_bulk_300K.data
